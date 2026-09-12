@@ -1552,6 +1552,18 @@ static int start_sdr(r_cfg_t *cfg)
     if (r < 0) {
         print_logf(LOG_ERROR, "Input", "async start failed (%d).", r);
     }
+#ifdef __EBCANDROID__
+    // EBC: upstream only logs here and falls through to announce DEVICE_STATE_STARTING,
+    // which was harmless while sdr_start() returned a positive errno and this test never
+    // fired. It does fire now (see the __EBCANDROID__ block at the end of sdr_start()),
+    // and android_run_sdr_loop() returns straight away on r < 0, so nothing would ever
+    // announce STOPPED and the UI would sit on "starting" forever. Announce it here.
+    if (r < 0) {
+        cfg->dev_state = DEVICE_STATE_STOPPED;
+        announce_device_stat(cfg->dev_state);
+        return r;
+    }
+#endif
 
     cfg->dev_state = DEVICE_STATE_STARTING;
 #ifdef __EBCANDROID__

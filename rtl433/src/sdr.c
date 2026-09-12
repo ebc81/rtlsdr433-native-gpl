@@ -121,6 +121,12 @@ struct sdr_dev {
     pthread_t thread;
     pthread_mutex_t lock; ///< lock for exit_acquire
     int exit_acquire;
+#ifdef __EBCANDROID__
+    // EBC: nonzero while dev->thread holds a live thread id, i.e. pthread_create()
+    // succeeded and no pthread_join() has consumed it yet. calloc() in every open path
+    // zeroes it, so no open path needs an initialiser and sdr_close() has nothing to undo.
+    int thread_valid;
+#endif
 
     // acquire thread args
     sdr_event_cb_t async_cb;
@@ -1801,6 +1807,17 @@ int sdr_start(sdr_dev_t *dev, sdr_event_cb_t async_cb, void *async_ctx, uint32_t
     if (r) {
         fprintf(stderr, "%s: error in pthread_create, rc: %d\n", __func__, r);
     }
+#ifdef __EBCANDROID__
+    // EBC: pthread_create() returns a POSITIVE errno (EAGAIN=11, EINVAL=22), but both
+    // callers -- start_sdr() and android_run_sdr_loop() in rtl_433.c -- test "r < 0", so a
+    // failed start reads as success: the app announces DEVICE_STATE_STARTING and the
+    // watchdog then calls sdr_stop() on a thread that was never created. Negate so the
+    // existing tests fire; success still returns 0 as sdr.h documents. thread_valid records
+    // whether dev->thread was actually filled in, for sdr_stop().
+    dev->thread_valid = (r == 0);
+    if (r > 0)
+        r = -r;
+#endif
     return r;
 }
 
@@ -1808,6 +1825,20 @@ int sdr_stop(sdr_dev_t *dev)
 {
     if (!dev)
         return -1;
+
+#ifdef __EBCANDROID__
+    // EBC: nothing to stop if pthread_create() failed or an earlier sdr_stop() already
+    // joined -- dev->thread then holds no live thread id. It is zeroed by calloc(), and
+    // bionic aborts the process (fortify fatal, "invalid pthread_t") when pthread_join()
+    // gets an unknown id on target SDK >= 26, so this is a crash, not a no-op. Must stay
+    // ABOVE the pthread_equal() below, which would otherwise read the same dead id.
+    // Note this does not serialise two concurrent stoppers (the "Already exiting" return
+    // below still skips the join); all sdr_stop() calls on Android run on the JNI thread.
+    if (!dev->thread_valid) {
+        print_log(LOG_DEBUG, __func__, "No acquire thread to stop.");
+        return 0;
+    }
+#endif
 
     if (pthread_equal(dev->thread, pthread_self())) {
         fprintf(stderr, "%s: must not be called from acquire callback!\n", __func__);
@@ -1831,6 +1862,12 @@ int sdr_stop(sdr_dev_t *dev)
         fprintf(stderr, "%s: error in pthread_join, rc: %d\n", __func__, r);
     }
 
+#ifdef __EBCANDROID__
+    // EBC: the thread id is consumed by a successful join and unusable after a failed one
+    // (ESRCH/EINVAL), so clear unconditionally -- sdr_close() calls sdr_stop() again on the
+    // same dev (android_run_sdr_loop() rtl_433.c:2248, then r_free_cfg() -> sdr_close()).
+    dev->thread_valid = 0;
+#endif
     print_log(LOG_DEBUG, __func__, "EXITED.");
     return r;
 }
