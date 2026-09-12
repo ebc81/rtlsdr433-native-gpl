@@ -16,7 +16,7 @@ Android port and the USB file-descriptor bridge — is **no longer in this
 repository**. It is a separate shared project with its own source route:
 
 > **[github.com/ebc81/ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native)**,
-> pinned by app v1.3.3 at tag **`v0.3.0`**
+> pinned by app v1.3.4 at tag **`v0.4.0`**
 
 It moved out because three EBC SDR applications share that code, and keeping a
 copy per app meant fixes flowed in one direction only. Republishing it here as
@@ -39,9 +39,9 @@ which is exactly the drift the shared repository exists to end. The app's
 
 | Component | License | Source |
 |---|---|---|
-| `rtl-sdr` (patched for Android) | GPL-2.0 | [ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native) @ `v0.3.0` |
-| libusb 1.0.23 Android port | LGPL-2.1 | [ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native) @ `v0.3.0` |
-| `librtlsdr_andro.c` — USB open via `libusb_wrap_sys_device(fd)` | GPL-2.0 | [ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native) @ `v0.3.0` |
+| `rtl-sdr` (patched for Android) | GPL-2.0 | [ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native) @ `v0.4.0` |
+| libusb 1.0.23 Android port | LGPL-2.1 | [ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native) @ `v0.4.0` |
+| `librtlsdr_andro.c` — USB open via `libusb_wrap_sys_device(fd)` | GPL-2.0 | [ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native) @ `v0.4.0` |
 
 In the app's build tree these are a git submodule at
 `app/src/main/cpp/ebc-sdr-native`, which is why `CMakeLists.txt` here refers to
@@ -92,6 +92,7 @@ release before it — so several tags may point at one commit.
 
 | Tag | App version | Native content synced from | Date |
 |---|---|---|---|
+| `v1.3.4` | 1.3.4 | 1.3.4 — teardown hardening in `sdr.c` / `rtl_433.c` | 2026-09-12 |
 | `v1.3.3` | 1.3.3 | 1.3.3 — rtl-sdr and libusb moved to `ebc-sdr-native` | 2026-09-04 |
 | `v1.3.1` | 1.3.1 | 1.2.9 (no native change in 1.3.0 / 1.3.1) | 2026-05-31 |
 | `v1.3.0` | 1.3.0 | 1.2.9 (no native change) | 2026-05-31 |
