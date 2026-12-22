@@ -2327,7 +2327,9 @@ void rtl433_start(void)
 
     // Improve reception
     cfg->demod->auto_level = 1;
-    cfg->demod->squelch_offset = 1;
+    // Leave squelch off (the upstream default). It only saves CPU, and it drops a whole buffer
+    // (524 ms at 250 kS/s) unless the buffer's mean level is 3 dB above the noise. A short weak
+    // transmission never lifts the mean that far, so it was lost before the pulse detector.
     cfg->fsk_pulse_detect_mode = FSK_PULSE_DETECT_AUTO;
 
 
