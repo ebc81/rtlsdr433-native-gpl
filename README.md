@@ -16,7 +16,7 @@ Android port and the USB file-descriptor bridge — is **no longer in this
 repository**. It is a separate shared project with its own source route:
 
 > **[github.com/ebc81/ebc-sdr-native](https://github.com/ebc81/ebc-sdr-native)**,
-> pinned by app v1.3.5 at tag **`v0.5.0`**
+> pinned by app v1.3.6 at tag **`v0.5.0`**
 
 It moved out because three EBC SDR applications share that code, and keeping a
 copy per app meant fixes flowed in one direction only. Republishing it here as
@@ -92,6 +92,7 @@ release before it — so several tags may point at one commit.
 
 | Tag | App version | Native content synced from | Date |
 |---|---|---|---|
+| `v1.3.6` | 1.3.6 | 1.3.6 — squelch off in `rtl_433.c`, so short weak transmissions reach the decoders | 2026-12-22 |
 | `v1.3.5` | 1.3.5 | 1.3.4 (no native change here; `ebc-sdr-native` pin moved to `v0.5.0`) | 2026-11-07 |
 | `v1.3.4` | 1.3.4 | 1.3.4 — teardown hardening in `sdr.c` / `rtl_433.c` | 2026-09-12 |
 | `v1.3.3` | 1.3.3 | 1.3.3 — rtl-sdr and libusb moved to `ebc-sdr-native` | 2026-09-04 |
