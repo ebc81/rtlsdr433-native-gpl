@@ -298,6 +298,16 @@
     DECL(oria_wa150km) \
     DECL(ec3k) \
     DECL(orion_endpoint_2020) \
+    DECL(apator_metra_eitn30) \
+    DECL(geevon_tx19) \
+    DECL(govee_h5059) \
+    DECL(sainlogic_sa8) \
+    DECL(thermopro_tp211b) \
+    DECL(thermopro_tp86xb) \
+    DECL(tpms_airpuxem) \
+    DECL(tpms_trw_ook) \
+    DECL(tpms_trw_fsk) \
+    DECL(wallarge_cltx001) \
 
     /* Add new decoders here. */
 

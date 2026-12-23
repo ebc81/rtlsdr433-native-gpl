@@ -2304,17 +2304,14 @@ void rtl433_start(void)
     if (android_gain_str[0] != '\0')
         cfg->gain_str = strdup(android_gain_str);
 
-    // Digital AGC: enable RTL2832U chip digital gain compensation if requested.
-    // Passed via android_agc_mode (1 = enable). Applies via sdr_apply_settings() in start_sdr().
-    if (android_agc_mode) {
-        cfg->settings_str = strdup("digital_agc=1");
-        __android_log_write(ANDROID_LOG_INFO, "RTL433", "rtl433_start: digital AGC enabled (settings_str=digital_agc=1)");
-    }
-
-    if (android_biast) {
-        cfg->settings_str = strdup("biastee=1");
-        __android_log_write(ANDROID_LOG_INFO, "RTL433", "rtl433_start: biast enabled (settings_str=biastee=1)");
-    }
+    // Applied by sdr_apply_settings() in start_sdr(). One string for both, or the second setting
+    // replaces the first. The bias tee is always set, also to 0: the dongle keeps the voltage on
+    // the antenna after a stop, so leaving it out would not switch it off.
+    char settings[32];
+    snprintf(settings, sizeof(settings), "biastee=%d%s", android_biast ? 1 : 0,
+            android_agc_mode ? ",digital_agc=1" : "");
+    cfg->settings_str = strdup(settings);
+    __android_log_print(ANDROID_LOG_INFO, "RTL433", "rtl433_start: settings_str=%s", settings);
 
     __android_log_print(ANDROID_LOG_INFO, "RTL433",
             "rtl433_start: gain_str='%s' agc_mode=%d biast=%d tuner_gain=%s",

@@ -307,7 +307,7 @@ add_library(rtlsdr433 SHARED
     ${RTL433_SRC_DIR}/devices/thermopro_tp211b.c
     ${RTL433_SRC_DIR}/devices/thermopro_tp28b.c
     ${RTL433_SRC_DIR}/devices/thermopro_tp82xb.c
-    ${RTL433_SRC_DIR}/devices/thermopro_tp862b.c
+    ${RTL433_SRC_DIR}/devices/thermopro_tp86xb.c
     ${RTL433_SRC_DIR}/devices/thermopro_tx2.c
     ${RTL433_SRC_DIR}/devices/thermopro_tx2c.c
     ${RTL433_SRC_DIR}/devices/thermopro_tx7b.c
