@@ -30,7 +30,7 @@ which is exactly the drift the shared repository exists to end. The app's
 
 | Path | Description | License |
 |---|---|---|
-| `rtl433/` | rtl_433 v25.12 (patched for Android, `__EBCANDROID__`) | GPL-2.0 |
+| `rtl433/` | rtl_433 v25.12 plus upstream backports (patched for Android, `__EBCANDROID__`) | GPL-2.0 |
 | `android_bridge.c` | EBC custom `data_output_t` → JSON → JNI callback | GPL-2.0 |
 | `rtlsdr433.cpp` | JNI entry points and C→Kotlin callbacks | GPL-2.0 |
 | `CMakeLists.txt` | Android NDK build configuration | GPL-2.0 |
@@ -92,6 +92,7 @@ release before it — so several tags may point at one commit.
 
 | Tag | App version | Native content synced from | Date |
 |---|---|---|---|
+| `v1.3.9` | 1.3.9 | 1.3.9 — upstream fixes for decoder memory errors, ten more protocols, Bias-T and Digital AGC together | 2026-12-23 |
 | `v1.3.8` | 1.3.8 | 1.3.6 (no native change) | 2026-12-22 |
 | `v1.3.7` | 1.3.7 | 1.3.6 (no native change) | 2026-12-22 |
 | `v1.3.6` | 1.3.6 | 1.3.6 — squelch off in `rtl_433.c`, so short weak transmissions reach the decoders | 2026-12-22 |
