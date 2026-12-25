@@ -92,6 +92,7 @@ release before it — so several tags may point at one commit.
 
 | Tag | App version | Native content synced from | Date |
 |---|---|---|---|
+| `v1.4.0` | 1.4.0 | 1.3.9 (no native change) | 2026-12-25 |
 | `v1.3.9` | 1.3.9 | 1.3.9 — upstream fixes for decoder memory errors, ten more protocols, Bias-T and Digital AGC together | 2026-12-23 |
 | `v1.3.8` | 1.3.8 | 1.3.6 (no native change) | 2026-12-22 |
 | `v1.3.7` | 1.3.7 | 1.3.6 (no native change) | 2026-12-22 |
